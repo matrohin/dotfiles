@@ -13,7 +13,7 @@ vim.opt.belloff = 'all'
 vim.opt.swapfile = false
 
 vim.opt.list = true -- enable showing listchars
-vim.opt.listchars = { tab = '>-', trail = '~' } -- show trailing whitespace and tabs
+vim.opt.listchars = { tab = '  ', trail = '~' } -- show trailing whitespace and tabs
 
 
 --- Search ---
