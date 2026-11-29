@@ -63,7 +63,8 @@ vim.keymap.set('n', '<leader>g', '<C-]>')
 vim.keymap.set('n', '<leader>G', ':pop<CR>')
 
 --- Basic file explorer ---
-vim.keymap.set('n', '<leader>t', ':Oil<CR>')
+vim.keymap.set('n', '<leader>e', ':Oil<CR>')
+vim.keymap.set('n', '<leader>t', ':NvimTreeFindFileToggle<CR>')
 
 --- Quickly go to prev/next buffer ---
 vim.keymap.set('n', '<F2>', ':bprev<CR>')
@@ -87,6 +88,7 @@ Plug('nvim-telescope/telescope-fzf-native.nvim',
   { ['do'] = 'cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release' })
 
 Plug('stevearc/oil.nvim')
+Plug('nvim-tree/nvim-tree.lua')
 
 vim.call('plug#end')
 
@@ -179,6 +181,17 @@ require("oil").setup({
   view_options = {
     show_hidden = true
   }
+})
+
+-- nvim-tree (file tree)
+require('nvim-tree').setup({
+  disable_netrw = false,
+  hijack_netrw = false,
+  git = { enable = false },
+  diagnostics = { enable = false },
+  modified = { enable = false },
+  filesystem_watchers = { enable = true },
+  renderer = { icons = { show = { git = false } } },
 })
 
 require('onenord').setup({
