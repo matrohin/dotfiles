@@ -98,7 +98,7 @@ vim.call('plug#end')
 vim.keymap.set('n', '<A-f>', ':Telescope find_files<CR>')
 vim.keymap.set('n', '<A-F>', ':Telescope find_files hidden=true<CR>')
 vim.keymap.set('n', '<A-t>', ':Telescope tags<CR>')
-vim.keymap.set('n', '<A-b>', ':Telescope buffers sort_mru=true ignore_current_buffer=true<CR> ')
+vim.keymap.set('n', '<A-b>', ':Telescope buffers sort_mru=true ignore_current_buffer=true<CR>')
 vim.keymap.set('n', '<A-h>', ':Telescope help_tags<CR>')
 vim.keymap.set('n', '<A-m>', ':Telescope marks<CR>')
 vim.keymap.set('n', '<A-R>', ':Telescope live_grep<CR>')
@@ -108,7 +108,7 @@ vim.keymap.set('v', '<A-r>', 'y:Telescope grep_string search=<C-R>"<CR>')
 vim.keymap.set('n', '<leader>f', ':Telescope find_files<CR>')
 vim.keymap.set('n', '<leader>F', ':Telescope find_files hidden=true<CR>')
 vim.keymap.set('n', '<leader>s', ':Telescope tags<CR>')
-vim.keymap.set('n', '<leader>b', ':Telescope buffers sort_mru=true ignore_current_buffer=true<CR> ')
+vim.keymap.set('n', '<leader>b', ':Telescope buffers sort_mru=true ignore_current_buffer=true<CR>')
 vim.keymap.set('n', '<leader>h', ':Telescope help_tags<CR>')
 vim.keymap.set('n', '<leader>M', ':Telescope marks<CR>')
 vim.keymap.set('n', '<leader>R', ':Telescope live_grep<CR>')
@@ -163,6 +163,16 @@ vim.keymap.set('n', '<leader>;', function()
   end
   vim.notify('Cannot switch header/source')
 end)
+
+-- Odin
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'odin',
+  callback = function()
+    vim.opt_local.expandtab = false
+    vim.opt_local.makeprg = 'odin build . -debug'
+    vim.opt_local.errorformat = '%f(%l:%c) %m'
+  end,
+})
 
 -- Tree-Sitter (syntax highlighting)
 local parsers = { 'cpp', 'c', 'rust', 'kotlin', 'python', 'markdown', 'lua' }
