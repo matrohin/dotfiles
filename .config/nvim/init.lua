@@ -54,7 +54,16 @@ vim.keymap.set({ 'n', 'v' }, '<leader>p', '"+p')
 vim.keymap.set('n', '<leader>m', ':delm ')
 
 --- Go to definition / Go back ---
--- Call ctags -R . to generate
+-- Regenerate tags on :make
+local ctags_running = false
+vim.api.nvim_create_autocmd('QuickFixCmdPre', {
+  pattern = 'make',
+  callback = function()
+    if ctags_running then return end
+    ctags_running = true
+    vim.system({ 'ctags', '-R', '.' }, {}, function() ctags_running = false end)
+  end,
+})
 
 vim.keymap.set('n', '<A-]>', '<C-]>')
 vim.keymap.set('n', '<A-[>', ':pop<CR>')
@@ -64,7 +73,8 @@ vim.keymap.set('n', '<leader>G', ':pop<CR>')
 
 --- Basic file explorer ---
 vim.keymap.set('n', '<leader>e', ':Oil<CR>')
-vim.keymap.set('n', '<leader>t', ':NvimTreeFindFileToggle<CR>')
+vim.keymap.set('n', '<leader>t', ':NvimTreeToggle<CR>')
+vim.keymap.set('n', '<leader>T', ':NvimTreeFindFile<CR>')
 
 --- Quickly go to prev/next buffer ---
 vim.keymap.set('n', '<F2>', ':bprev<CR>')
@@ -171,6 +181,15 @@ vim.api.nvim_create_autocmd('FileType', {
     vim.opt_local.expandtab = false
     vim.opt_local.makeprg = 'odin build . -debug'
     vim.opt_local.errorformat = '%f(%l:%c) %m'
+  end,
+})
+
+-- C++
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'cpp',
+  callback = function()
+    vim.opt_local.makeprg = './scripts/build.sh'
+    vim.opt_local.formatprg = 'clang-format --assume-filename=%'
   end,
 })
 
