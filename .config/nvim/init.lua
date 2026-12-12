@@ -54,16 +54,15 @@ vim.keymap.set({ 'n', 'v' }, '<leader>p', '"+p')
 vim.keymap.set('n', '<leader>m', ':delm ')
 
 --- Go to definition / Go back ---
--- Regenerate tags on :make
+-- Regenerate tags on :make or <leader>S
 local ctags_running = false
-vim.api.nvim_create_autocmd('QuickFixCmdPre', {
-  pattern = 'make',
-  callback = function()
-    if ctags_running then return end
-    ctags_running = true
-    vim.system({ 'ctags', '-R', '.' }, {}, function() ctags_running = false end)
-  end,
-})
+local function run_ctags()
+  if ctags_running then return end
+  ctags_running = true
+  vim.system({ 'ctags', '-R', '.' }, {}, function() ctags_running = false end)
+end
+vim.api.nvim_create_autocmd('QuickFixCmdPre', { pattern = 'make', callback = run_ctags })
+vim.keymap.set('n', '<leader>S', run_ctags)
 
 vim.keymap.set('n', '<A-]>', '<C-]>')
 vim.keymap.set('n', '<A-[>', ':pop<CR>')
