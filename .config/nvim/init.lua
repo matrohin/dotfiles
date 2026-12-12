@@ -185,7 +185,7 @@ vim.api.nvim_create_autocmd('FileType', {
 
 -- C++
 vim.api.nvim_create_autocmd('FileType', {
-  pattern = 'cpp',
+  pattern = { 'c', 'cpp' },
   callback = function()
     vim.opt_local.makeprg = './scripts/build.sh'
     vim.opt_local.formatprg = 'clang-format --assume-filename=%'
