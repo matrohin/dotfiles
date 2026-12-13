@@ -5,6 +5,10 @@ abbr -a ls exa
 
 export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
 
+if status is-interactive
+  fzf --fish | source
+end
+
 set -g fish_prompt_pwd_dir_length 3
 
 function fish_right_prompt

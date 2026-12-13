@@ -64,6 +64,28 @@ end
 vim.api.nvim_create_autocmd('QuickFixCmdPre', { pattern = 'make', callback = run_ctags })
 vim.keymap.set('n', '<leader>S', run_ctags)
 
+-- System header tags (libc, kernel, libstdc++), generated if missing, :SysTags to regenerate
+local systags = vim.fn.stdpath('cache') .. '/systags'
+vim.opt.tags:append(systags)
+local function gen_systags()
+  local cmd = {
+    'ctags', '-R', '--languages=C,C++', '--kinds-C=+px', '--kinds-C++=+px',
+    '--fields=+iaS', '--extras=+q',
+    '-D', '__STD_TYPE=typedef',
+    '-I', '__THROW,__wur,__nonnull+,__attribute__+',
+    '-f', systags,
+  }
+  vim.list_extend(cmd, vim.fn.glob('/usr/include/*.h', false, true))
+  for _, d in ipairs({ 'sys', 'bits', 'gnu', 'linux', 'asm', 'asm-generic', 'arpa', 'net', 'netinet', 'netpacket', 'c++' }) do
+    table.insert(cmd, '/usr/include/' .. d)
+  end
+  vim.system(cmd, {}, vim.schedule_wrap(function(r)
+    vim.notify(r.code == 0 and 'systags generated' or 'systags failed: ' .. r.stderr)
+  end))
+end
+vim.api.nvim_create_user_command('SysTags', gen_systags, {})
+if vim.fn.filereadable(systags) == 0 then gen_systags() end
+
 vim.keymap.set('n', '<A-]>', '<C-]>')
 vim.keymap.set('n', '<A-[>', ':pop<CR>')
 
@@ -104,19 +126,9 @@ vim.call('plug#end')
 --- PLUGINS SETTINGS
 
 -- Telescope
-vim.keymap.set('n', '<A-f>', ':Telescope find_files<CR>')
-vim.keymap.set('n', '<A-F>', ':Telescope find_files hidden=true<CR>')
-vim.keymap.set('n', '<A-t>', ':Telescope tags<CR>')
-vim.keymap.set('n', '<A-b>', ':Telescope buffers sort_mru=true ignore_current_buffer=true<CR>')
-vim.keymap.set('n', '<A-h>', ':Telescope help_tags<CR>')
-vim.keymap.set('n', '<A-m>', ':Telescope marks<CR>')
-vim.keymap.set('n', '<A-R>', ':Telescope live_grep<CR>')
-vim.keymap.set('n', '<A-r>', ':Telescope grep_string search=')
-vim.keymap.set('v', '<A-r>', 'y:Telescope grep_string search=<C-R>"<CR>')
-
 vim.keymap.set('n', '<leader>f', ':Telescope find_files<CR>')
 vim.keymap.set('n', '<leader>F', ':Telescope find_files hidden=true<CR>')
-vim.keymap.set('n', '<leader>s', ':Telescope tags<CR>')
+vim.keymap.set('n', '<leader>s', ':Telescope tags ctags_file=tags<CR>')
 vim.keymap.set('n', '<leader>b', ':Telescope buffers sort_mru=true ignore_current_buffer=true<CR>')
 vim.keymap.set('n', '<leader>h', ':Telescope help_tags<CR>')
 vim.keymap.set('n', '<leader>M', ':Telescope marks<CR>')
