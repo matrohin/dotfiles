@@ -101,9 +101,15 @@ vim.keymap.set('n', '<leader>T', ':NvimTreeFindFile<CR>')
 vim.keymap.set('n', '<F2>', ':bprev<CR>')
 vim.keymap.set('n', '<F3>', ':bnext<CR>')
 
+--- Increment/decrement ---
+vim.keymap.set({ 'n', 'x' }, '+', '<C-a>')
+vim.keymap.set({ 'n', 'x' }, '-', '<C-x>')
+vim.keymap.set('x', 'g+', 'g<C-a>')
+vim.keymap.set('x', 'g-', 'g<C-x>')
+
 --- Formatting (requires formatprg to be set up) ---
 vim.keymap.set('v', '<leader>k', 'gq')
-vim.keymap.set('n', '<leader>K', 'gggqG')
+vim.keymap.set('n', '<leader>K', 'gggqG')
 
 --- PLUGINS ---
 
