@@ -15,7 +15,7 @@
 - `papirus-icon-theme` — dunst and fuzzel icons
 - battery notifications — the dunst `[battery]` rule matches appname "Power Manager"
 - `prock` — custom window switcher binary, install separately
-- `Inconsolata Nerd Font` — UI and terminal font
+- `CommitMono` — UI and terminal font
 - Wallpapers in `~/Pictures/wallpapers/`
 
 ## Nord palette

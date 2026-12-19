@@ -1,69 +1,68 @@
 [font]
-normal.family = 'Inconsolata Nerd Font'
+normal.family = 'CommitMono'
 size = 16
 
 [window]
 padding = { x = 0, y = 0 }
 dynamic_padding = true
-opacity = 0.98
 
-# Colors (Nord)
+# Colors (Iceberg dark)
 
 # Default colors
 [colors.primary]
-background = '#2E3440'
-foreground = '#D8DEE9'
+background = '#161821'
+foreground = '#C6C8D1'
 
 [colors.cursor]
-text   = '#2E3440'
-cursor = '#D8DEE9'
+text   = '#161821'
+cursor = '#C6C8D1'
 
 [colors.vi_mode_cursor]
-text   = '#2E3440'
-cursor = '#88C0D0'
+text   = '#161821'
+cursor = '#89B8C2'
 
 [colors.selection]
 text       = 'CellForeground'
-background = '#434C5E'
+background = '#272C42'
 
 [colors.search.matches]
-foreground = '#2E3440'
-background = '#88C0D0'
+foreground = '#392313'
+background = '#E4AA80'
 
 [colors.search.focused_match]
-foreground = '#2E3440'
-background = '#8FBCBB'
+foreground = '#161821'
+background = '#89B8C2'
 
 [colors.hints.start]
-foreground = '#2E3440'
-background = '#EBCB8B'
+foreground = '#161821'
+background = '#E2A478'
 
 [colors.hints.end]
-foreground = '#2E3440'
-background = '#4C566A'
+foreground = '#161821'
+background = '#6B7089'
 
 [colors.footer_bar]
-foreground = '#D8DEE9'
-background = '#3B4252'
+foreground = '#C6C8D1'
+background = '#1E2132'
 
 # Normal colors
 [colors.normal]
-black   = '#3B4252'
-red     = '#BF616A'
-green   = '#A3BE8C'
-yellow  = '#EBCB8B'
-blue    = '#81A1C1'
-magenta = '#B48EAD'
-cyan    = '#88C0D0'
-white   = '#E5E9F0'
+black   = '#1E2132'
+red     = '#E27878'
+green   = '#B4BE82'
+yellow  = '#E2A478'
+blue    = '#84A0C6'
+magenta = '#A093C7'
+cyan    = '#89B8C2'
+white   = '#C6C8D1'
 
 # Bright colors
 [colors.bright]
-black   = '#4C566A'
-red     = '#BF616A'
-green   = '#A3BE8C'
-yellow  = '#EBCB8B'
-blue    = '#81A1C1'
-magenta = '#B48EAD'
-cyan    = '#8FBCBB'
-white   = '#ECEFF4'
+black   = '#6B7089'
+red     = '#E98989'
+green   = '#C0CA8E'
+yellow  = '#E9B189'
+blue    = '#91ACD1'
+magenta = '#ADA0D3'
+cyan    = '#95C4CE'
+white   = '#D2D4DE'

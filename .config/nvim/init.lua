@@ -112,7 +112,7 @@ vim.call('plug#begin')
 
 Plug('nvim-treesitter/nvim-treesitter', { ['do'] = ':TSUpdate', ['branch'] = 'main' })
 Plug('nvim-lua/plenary.nvim')
-Plug('rmehri01/onenord.nvim', { ['branch'] = 'main' })
+Plug('cocopon/iceberg.vim')
 Plug('sindrets/diffview.nvim')
 Plug('nvim-telescope/telescope.nvim', { ['tag'] = 'v0.2.2' })
 Plug('nvim-telescope/telescope-fzf-native.nvim',
@@ -234,9 +234,4 @@ require('nvim-tree').setup({
   renderer = { icons = { show = { git = false } } },
 })
 
-require('onenord').setup({
-  disable = {
-    background = true,
-    float_background = true,
-  }
-})
+vim.cmd.colorscheme("iceberg")
